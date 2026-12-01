@@ -163,6 +163,28 @@
         border: 1px solid var(--line);
       }
       .cta svg { width: 18px; height: 18px; fill: currentColor; }
+      .cta.line { background: #06c755; color: #fff; }
+      .line-box {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        max-width: 620px;
+        margin-top: 24px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+      }
+      .line-box img {
+        flex: none;
+        width: 112px;
+        height: 112px;
+        padding: 6px;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .line-box p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+      .line-box strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 15px; }
       .stats {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -290,6 +312,14 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             自己紹介を再生
           </button>
+          <a class="cta line" href="https://line.me/R/ti/p/%40668fvztu" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6 1.5-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z" /></svg>
+            LINE公式へ登録する
+          </a>
+        </div>
+        <div class="line-box">
+          <img src="line-qr.svg" width="112" height="112" alt="LINE公式アカウント登録用QRコード" />
+          <p><strong>QRコードから友だち追加</strong>スマートフォンのカメラやLINEで読み取って、ご相談・ご連絡ができます。</p>
         </div>
         <div class="stats" id="profile" aria-label="会社概要">
           <div class="stat"><strong>15年+</strong><small>業界実績</small></div>
