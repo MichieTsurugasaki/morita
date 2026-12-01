@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111318" />
+    <meta name="description" content="大阪の中古車・カスタム・修理整備。JCS株式会社 代表 盛田夕介。" />
+    <title>盛田夕介 | JCS株式会社</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #f7f7f4;
+        --muted: #b5b7bd;
+        --yellow: #ffc400;
+        --dark: #111318;
+        --card: #1a1d24;
+        --line: rgba(255, 255, 255, 0.11);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--dark);
+        color: var(--ink);
+        font-family: "Noto Sans JP", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .shell {
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(320px, 0.92fr) minmax(420px, 1.08fr);
+      }
+      .hero-media {
+        position: relative;
+        min-height: 100dvh;
+        background: #08090b;
+        overflow: hidden;
+      }
+      .hero-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent 65%, rgba(17, 19, 24, 0.75)), linear-gradient(0deg, rgba(0, 0, 0, 0.32), transparent 40%);
+      }
+      video {
+        width: 100%;
+        height: 100dvh;
+        display: block;
+        object-fit: contain;
+        background: #08090b;
+      }
+      .play-hint {
+        position: absolute;
+        z-index: 2;
+        left: 28px;
+        bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        padding: 10px 16px 10px 10px;
+        background: rgba(8, 9, 11, 0.72);
+        backdrop-filter: blur(10px);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .play-hint span {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--yellow);
+        color: #111;
+      }
+      .play-hint svg { width: 14px; fill: currentColor; margin-left: 2px; }
+      .content {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(40px, 7vw, 90px);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 24px;
+        color: var(--yellow);
+        font-family: "Oswald", "Noto Sans JP", sans-serif;
+        font-size: 15px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 42px;
+        height: 3px;
+        background: var(--yellow);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(50px, 6vw, 88px);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+      h1 span {
+        display: block;
+        margin-top: 15px;
+        color: var(--yellow);
+        font-size: 0.42em;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+      .lead {
+        max-width: 620px;
+        margin: 28px 0 26px;
+        color: var(--muted);
+        font-size: clamp(16px, 1.4vw, 20px);
+        line-height: 1.9;
+      }
+      .lead strong { color: var(--ink); }
+      .services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 32px;
+        padding: 0;
+        list-style: none;
+      }
+      .services li {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 13px;
+        color: #dfe0df;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+      .cta {
+        min-height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 4px;
+        padding: 0 22px;
+        background: var(--yellow);
+        color: #111318;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 900;
+      }
+      .cta.secondary {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .cta svg { width: 18px; height: 18px; fill: currentColor; }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        max-width: 620px;
+        margin-top: 36px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+      .stat {
+        min-height: 92px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 16px;
+        background: var(--dark);
+      }
+      .stat strong {
+        color: var(--yellow);
+        font-family: "Oswald", sans-serif;
+        font-size: clamp(25px, 3vw, 38px);
+        line-height: 1;
+      }
+      .stat small { margin-top: 8px; color: var(--muted); font-size: 11px; }
+      @media (min-width: 901px) and (max-width: 1180px) {
+        .shell { grid-template-columns: minmax(320px, 0.86fr) minmax(380px, 1.14fr); }
+        .content { padding: 48px clamp(32px, 5vw, 64px); }
+        h1 { font-size: clamp(48px, 5.4vw, 68px); }
+        .lead { margin: 22px 0; font-size: 16px; }
+        .stats { margin-top: 28px; }
+      }
+      @media (max-width: 900px) {
+        .shell { display: block; }
+        .hero-media {
+          min-height: auto;
+          height: min(72dvh, 680px);
+        }
+        video { height: 100%; object-position: center 30%; }
+        .hero-media::after { background: linear-gradient(0deg, rgba(17,19,24,0.7), transparent 35%); }
+        .content { min-height: auto; padding: 42px clamp(22px, 7vw, 64px) 56px; }
+        h1 { font-size: clamp(48px, 10vw, 72px); }
+        .lead { max-width: 680px; }
+        .stats { max-width: 680px; }
+      }
+      @media (min-width: 601px) and (max-width: 900px) {
+        .hero-media { height: min(68dvh, 620px); }
+        video { object-fit: contain; }
+        .content { padding-top: 52px; }
+        .cta-row { max-width: 520px; }
+        .cta { flex: 1 1 220px; }
+      }
+      @media (max-width: 600px) {
+        .hero-media { height: clamp(430px, 62dvh, 560px); }
+        video { object-fit: contain; }
+        .content { padding: 34px 18px 44px; }
+        .eyebrow { margin-bottom: 18px; font-size: 13px; }
+        h1 { font-size: clamp(42px, 14vw, 58px); }
+        h1 span { margin-top: 11px; line-height: 1.35; }
+        .lead { margin: 20px 0; font-size: 15px; line-height: 1.8; }
+        .lead br { display: none; }
+        .services { margin-bottom: 24px; }
+        .services li { padding: 8px 10px; font-size: 12px; }
+        .stats { margin-top: 28px; }
+        .stat { min-height: 84px; }
+      }
+      @media (max-width: 480px) {
+        .play-hint { left: 16px; bottom: 16px; }
+        .stats { grid-template-columns: 1fr; }
+        .stat { min-height: 78px; }
+        .cta { width: 100%; }
+      }
+      @media (max-width: 360px) {
+        .hero-media { height: 410px; }
+        .content { padding-inline: 14px; }
+        h1 { font-size: 40px; }
+        h1 span { font-size: 0.38em; }
+        .eyebrow { gap: 8px; }
+        .eyebrow::before { width: 28px; }
+        .stats { grid-template-columns: 1fr; }
+      }
+      @media (orientation: landscape) and (max-height: 600px) and (min-width: 601px) {
+        .shell { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr); }
+        .hero-media { height: 100dvh; }
+        video { height: 100dvh; object-fit: contain; }
+        .content { min-height: 100dvh; padding: 28px clamp(24px, 4vw, 48px); }
+        h1 { font-size: clamp(42px, 7vw, 60px); }
+        .eyebrow { margin-bottom: 14px; }
+        .lead { margin: 16px 0; line-height: 1.7; }
+        .services { margin-bottom: 18px; }
+        .stats { margin-top: 20px; }
+        .stat { min-height: 70px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero-media" aria-label="自己紹介動画">
+        <video id="profileVideo" controls playsinline poster="サムネイル.png" preload="metadata">
+          <source src="JCS自己紹介_サムネイル付き.mp4" type="video/mp4" />
+          お使いのブラウザは動画再生に対応していません。
+        </video>
+        <button class="play-hint" id="playHint" type="button" aria-label="自己紹介動画を再生">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          動画を見る
+        </button>
+      </section>
+
+      <section class="content">
+        <p class="eyebrow">JCS Corporation</p>
+        <h1>盛田 夕介<span>中古車・カスタム・修理整備</span></h1>
+        <p class="lead">
+          大阪を拠点に、<strong>「困ったらまず相談」</strong>を大切に。<br />
+          クラウン中心に、事故・故障・カスタムまで経験と誠実な対応でサポートします。
+        </p>
+        <ul class="services" aria-label="サービス内容">
+          <li>中古車</li>
+          <li>カスタム</li>
+          <li>修理整備</li>
+          <li>事故相談</li>
+        </ul>
+        <div class="cta-row">
+          <button class="cta" id="playCta" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            自己紹介を再生
+          </button>
+        </div>
+        <div class="stats" id="profile" aria-label="会社概要">
+          <div class="stat"><strong>15年+</strong><small>業界実績</small></div>
+          <div class="stat"><strong>大阪</strong><small>拠点</small></div>
+          <div class="stat"><strong>JCS</strong><small>株式会社</small></div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const video = document.getElementById("profileVideo");
+      const playHint = document.getElementById("playHint");
+      const playCta = document.getElementById("playCta");
+
+      function playProfile() {
+        video.play().catch(() => {});
+        video.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      playHint.addEventListener("click", playProfile);
+      playCta.addEventListener("click", playProfile);
+      video.addEventListener("play", () => {
+        playHint.style.display = "none";
+      });
+      video.addEventListener("pause", () => {
+        if (video.currentTime === 0) playHint.style.display = "";
+      });
+    </script>
+  </body>
+</html>
